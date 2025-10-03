@@ -9,10 +9,12 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.19.5",
+    "@hono/zod-validator": "^0.7.3",
     "@libsql/client": "^0.15.15",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.44.6",
-    "hono": "^4.9.9"
+    "hono": "^4.9.9",
+    "zod": "^4.1.11"
   },
   "devDependencies": {
     "@types/node": "^20.11.17",
