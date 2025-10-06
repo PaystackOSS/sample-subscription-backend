@@ -3,6 +3,7 @@ import { Hono } from 'hono'
 import plansRouter from './routes/plans.js'
 import { showRoutes } from 'hono/dev'
 import transactionRouter from './routes/transaction.js'
+import webhookRouter from './routes/webhooks.js'
 
 const app = new Hono()
 
@@ -12,6 +13,7 @@ app.get('/', (c) => {
 
 app.route("/plan", plansRouter)
 app.route("/transaction", transactionRouter)
+app.route("/webhook", webhookRouter)
 
 // To list all routes
 showRoutes(app)
