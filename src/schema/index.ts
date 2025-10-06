@@ -13,3 +13,9 @@ export const PlanUpdate = z.object({
   interval: z.string().optional(),
   update_existing_subscriptions: z.boolean().optional()
 });
+
+export const Transaction = z.object({
+  email: z.email(),
+  amount: z.number(),
+  plan: z.string()
+})
