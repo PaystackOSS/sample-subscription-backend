@@ -2,7 +2,7 @@
   "name": "sample-subscription-backend",
   "type": "module",
   "scripts": {
-    "db:apply": "npx drizzle-kit push",
+    "db:apply": "NODE_OPTIONS='--import tsx' drizzle-kit push",
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js"
