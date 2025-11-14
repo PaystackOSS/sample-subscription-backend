@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { Hono } from "hono";
-import { db } from '../db.js';
 import { zValidator } from '@hono/zod-validator';
 import { Transaction } from '../schema/index.js';
 

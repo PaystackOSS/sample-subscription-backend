@@ -37,6 +37,11 @@ export const SubscriptionCreate = z.object({
   start_date: z.date().optional()
 })
 
+export const SubscriptionDisable = z.object({
+  code: z.string(),
+  token: z.string()
+})
+
 /**
  * ========= Customer schema ========
  */

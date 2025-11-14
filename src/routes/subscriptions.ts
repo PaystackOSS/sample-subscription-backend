@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { Hono } from "hono";
 import { db } from '../db.js';
 import { zValidator } from '@hono/zod-validator';
-import { SubscriptionCreate } from '../schema/index.js';
+import { SubscriptionCreate, SubscriptionDisable } from '../schema/index.js';
 import { eq } from 'drizzle-orm';
 import { subscriptionsTable } from '../db/schema/subscriptions.js';
 import { plansTable } from '../db/schema/plans.js';
@@ -71,6 +71,63 @@ subscriptionsRouter.post("/",
       status: true,
       data: subscription[0]
     }, 201)
+  }
+)
+
+subscriptionsRouter.post("/disable",
+  zValidator('json', SubscriptionDisable),
+  async (c) => {
+    const validateReq = c.req.valid('json')
+    const api = await fetch(`${process.env.PAYSTACK_BASE_URL}/subscription/disable`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        'Content-Type': "application/json"
+      },
+      body: JSON.stringify(validateReq)
+    })
+
+    const data = await api.json()
+
+    if (!data["status"]) {
+      return c.json({
+        status: false,
+        data: {}
+      }, 500)
+    }
+
+    const subscription = await db.update(subscriptionsTable).set({
+      status: "disabled"
+    }).where(eq(subscriptionsTable.code, validateReq.code))
+      .returning()
+
+    return c.json({
+      status: true,
+      data: subscription[0]
+    }, 200)
+  }
+)
+
+subscriptionsRouter.post("/:code/manage/email", async (c) => {
+    const code = c.req.param('code')
+    const api = await fetch(`${process.env.PAYSTACK_BASE_URL}/subscription/${code}/manage/email`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        'Content-Type': "application/json"
+      }
+    })
+
+    const data = await api.json()
+
+    if (!data["status"]) {
+      return c.json({
+        status: false,
+        data: {}
+      }, 500)
+    }
+
+    return c.json({data}, 200)
   }
 )
 
