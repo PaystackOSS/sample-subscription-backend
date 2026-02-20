@@ -13,7 +13,7 @@
     "@libsql/client": "^0.15.15",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.44.6",
-    "hono": "^4.9.9",
+    "hono": "^4.11.10",
     "zod": "^4.1.11"
   },
   "devDependencies": {
