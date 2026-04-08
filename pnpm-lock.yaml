@@ -21,8 +21,8 @@ importers:
         specifier: ^17.2.3
         version: 17.2.3
       drizzle-orm:
-        specifier: ^0.44.6
-        version: 0.44.6(@libsql/client@0.15.15)
+        specifier: ^0.45.2
+        version: 0.45.2(@libsql/client@0.15.15)
       hono:
         specifier: ^4.9.9
         version: 4.9.9
@@ -38,7 +38,7 @@ importers:
         version: 0.31.5
       drizzle-seed:
         specifier: ^0.3.1
-        version: 0.3.1(drizzle-orm@0.44.6(@libsql/client@0.15.15))
+        version: 0.3.1(drizzle-orm@0.45.2(@libsql/client@0.15.15))
       tsx:
         specifier: ^4.7.1
         version: 4.20.6
@@ -457,8 +457,8 @@ packages:
     resolution: {integrity: sha512-+CHgPFzuoTQTt7cOYCV6MOw2w8vqEn/ap1yv4bpZOWL03u7rlVRQhUY0WYT3rHsgVTXwYQDZaSUJSQrMBUKuWg==}
     hasBin: true
 
-  drizzle-orm@0.44.6:
-    resolution: {integrity: sha512-uy6uarrrEOc9K1u5/uhBFJbdF5VJ5xQ/Yzbecw3eAYOunv5FDeYkR2m8iitocdHBOHbvorviKOW5GVw0U1j4LQ==}
+  drizzle-orm@0.45.2:
+    resolution: {integrity: sha512-kY0BSaTNYWnoDMVoyY8uxmyHjpJW1geOmBMdSSicKo9CIIWkSxMIj2rkeSR51b8KAPB7m+qysjuHme5nKP+E5Q==}
     peerDependencies:
       '@aws-sdk/client-rds-data': '>=3'
       '@cloudflare/workers-types': '>=4'
@@ -920,15 +920,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  drizzle-orm@0.44.6(@libsql/client@0.15.15):
+  drizzle-orm@0.45.2(@libsql/client@0.15.15):
     optionalDependencies:
       '@libsql/client': 0.15.15
 
-  drizzle-seed@0.3.1(drizzle-orm@0.44.6(@libsql/client@0.15.15)):
+  drizzle-seed@0.3.1(drizzle-orm@0.45.2(@libsql/client@0.15.15)):
     dependencies:
       pure-rand: 6.1.0
     optionalDependencies:
-      drizzle-orm: 0.44.6(@libsql/client@0.15.15)
+      drizzle-orm: 0.45.2(@libsql/client@0.15.15)
 
   esbuild-register@3.6.0(esbuild@0.25.10):
     dependencies:
