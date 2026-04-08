@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.9.9)
+        version: 1.19.5(hono@4.12.12)
       '@hono/zod-validator':
         specifier: ^0.7.3
-        version: 0.7.3(hono@4.9.9)(zod@4.1.11)
+        version: 0.7.3(hono@4.12.12)(zod@4.1.11)
       '@libsql/client':
         specifier: ^0.15.15
         version: 0.15.15
@@ -24,8 +24,8 @@ importers:
         specifier: ^0.44.6
         version: 0.44.6(@libsql/client@0.15.15)
       hono:
-        specifier: ^4.9.9
-        version: 4.9.9
+        specifier: ^4.12.12
+        version: 4.12.12
       zod:
         specifier: ^4.1.11
         version: 4.1.11
@@ -588,8 +588,8 @@ packages:
   get-tsconfig@4.10.1:
     resolution: {integrity: sha512-auHyJ4AgMz7vgS8Hp3N6HXSmlMdUyhSUrfBF16w153rxtLIEOE+HGqaBppczZvnHLqQJfiHotCYpNhl0lUROFQ==}
 
-  hono@4.9.9:
-    resolution: {integrity: sha512-Hxw4wT6zjJGZJdkJzAx9PyBdf7ZpxaTSA0NfxqjLghwMrLBX8p33hJBzoETRakF3UJu6OdNQBZAlNSkGqKFukw==}
+  hono@4.12.12:
+    resolution: {integrity: sha512-p1JfQMKaceuCbpJKAPKVqyqviZdS0eUxH9v82oWo1kb9xjQ5wA6iP3FNVAPDFlz5/p7d45lO+BpSk1tuSZMF4Q==}
     engines: {node: '>=16.9.0'}
 
   js-base64@3.7.8:
@@ -818,13 +818,13 @@ snapshots:
   '@esbuild/win32-x64@0.25.10':
     optional: true
 
-  '@hono/node-server@1.19.5(hono@4.9.9)':
+  '@hono/node-server@1.19.5(hono@4.12.12)':
     dependencies:
-      hono: 4.9.9
+      hono: 4.12.12
 
-  '@hono/zod-validator@0.7.3(hono@4.9.9)(zod@4.1.11)':
+  '@hono/zod-validator@0.7.3(hono@4.12.12)(zod@4.1.11)':
     dependencies:
-      hono: 4.9.9
+      hono: 4.12.12
       zod: 4.1.11
 
   '@libsql/client@0.15.15':
@@ -1007,7 +1007,7 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  hono@4.9.9: {}
+  hono@4.12.12: {}
 
   js-base64@3.7.8: {}
 
